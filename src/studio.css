@@ -1,0 +1,195 @@
+:root {
+  --font-mono: SpaceGrotesk, monospace;
+  --font-body: Manrope, system-ui, sans-serif;
+  --font-display: SpaceGrotesk, system-ui, sans-serif;
+  --page: min(87%, 1296px);
+  --orange: #ff883e;
+  --accent-primary: var(--orange);
+  --accent-secondary: #ffba72;
+  --accent-glow: #fb79231c;
+  --accent-primary-muted: #cc5e18;
+  --accent-primary-hover: #ffae71;
+  --surface-0: #0a0a0c;
+  --surface-1: #141416;
+  --surface-2: #1c1c1e;
+  --surface-3: #29292c;
+  --text-primary: #f9f8f6;
+  --text-secondary: #bcbcc3;
+  --text-muted: #99999f;
+  --pane: #1b1b1edb;
+  --backdrop-blur: #0a0a0cd9;
+  --color-lime-400: var(--accent-primary);
+  --color-lime-500: var(--accent-primary);
+  --color-lime-600: var(--accent-primary-muted);
+}
+#light {
+  --surface-0: #fcfaf7;
+  --surface-1: #fff;
+  --accent-primary: #b1470a;
+  --accent-secondary: #ae4d18;
+  --accent-glow: #d661141a;
+  --color-lime-400: var(--accent-primary);
+  --color-lime-500: var(--accent-primary);
+  --pane: #ffffffe6;
+  --text-muted: #66646b;
+}
+html { scroll-behavior: auto }
+body { font-family: var(--font-body); background: var(--surface-0) }
+body#light { background: var(--surface-0); color: var(--text-primary) }
+main { position: relative; overflow: clip }
+main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(var(--border-default) .8px, transparent 1px) 50% 50% / 22px 22px;
+  mask-image: linear-gradient(90deg, transparent 2%, #0002 35%, black 90%);
+}
+.reading-progress { position: fixed; inset: 0 0 auto; height: 2px; background: var(--orange); z-index: 110; transform-origin: left }
+.site-header {
+  background: var(--backdrop-blur);
+  backdrop-filter: blur(21px);
+  border-bottom: 1px solid var(--border-default);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+}
+.header-inner, .wordmark, .site-header nav, .utilities { display: flex; align-items: center }
+.header-inner { width: var(--page); height: 78px; margin: auto; justify-content: space-between }
+.wordmark { gap: 9px; color: var(--accent-primary) }
+.wordmark span { font: 700 23px/1 var(--font-display); letter-spacing: -.05em; color: var(--text-primary) }
+.wordmark small { display: block; margin-top: 4px; font: 600 10px/1.1 var(--font-body); color: var(--text-muted); letter-spacing: .03em }
+.site-header nav { gap: clamp(18px, 2.2vw, 38px) }
+.site-header nav a { font-size: 13px; font-weight: 650; color: var(--text-secondary); position: relative; transition: color .25s }
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -9px; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent-primary);
+  scale: 0 1;
+  transition: scale .3s;
+}
+.site-header nav a:is(.active,:hover) { color: var(--accent-primary) }
+.site-header nav a:is(.active,:hover)::after { scale: 1 }
+.utilities { gap: 19px }
+.utilities .group { background: none; padding: 0; border: 0; box-shadow: none; color: var(--text-secondary) }
+.utilities .group span { font-size: 12px; font-weight: 500 }
+.utilities .group svg { color: inherit }
+.utilities button { display: grid; place-items: center; border: 1px solid var(--border-hover); border-radius: 50%; width: 38px; height: 38px; cursor: pointer }
+.utilities button:hover { border-color: var(--accent-primary); color: var(--accent-primary) }
+.utilities .menu-trigger { display: none }
+#home button.fixed, footer button[aria-label="Scroll to top"] { background: var(--orange); color: #181009; padding: 14px; font-size: 23px; animation: none; box-shadow: 0 6px 30px #0003 }
+.interlude {
+  position: relative;
+  border-block: 1px solid var(--border-default);
+  background: var(--surface-1);
+  padding: 25px 0;
+  text-align: center;
+  overflow: hidden;
+  font: 500 clamp(16px, 2.4vw, 42px)/1.2 var(--font-display);
+  letter-spacing: -.04em;
+}
+.interlude p { max-width: 80%; margin: auto }
+.interlude span { color: var(--accent-primary) }
+main h2, main h3 { font-family: var(--font-display); letter-spacing: -.045em }
+main h2 { font-size: clamp(36px, 4.7vw, 76px); line-height: 1.08; font-weight: 650 }
+main h2:is(#dark,#light) { background: none }
+main h2 + div[class*="h-1"] { height: 2px }
+main h2 ~ p { margin-top: 22px; color: var(--text-secondary) }
+main h3 { letter-spacing: -.025em }
+main h3 + p { margin-top: 12px }
+main > :is(#services,#skills,#Contact,#experience,#projects) { border-top: 1px solid var(--divider) }
+#about > div, #services > div, #projects > .relative, #experience > div { max-width: 1180px }
+#about .grid .glass-card, #services .grid > div, #projects article, #experience .group > div {
+  background: var(--surface-1);
+  box-shadow: 0 12px 40px #00000010;
+  border-width: 1px;
+  border-radius: 20px;
+}
+#services h3, #projects h3 { margin-bottom: 14px }
+#services .grid p { margin-bottom: 20px }
+#projects [role="tablist"] { margin-bottom: 38px }
+#projects [role="tab"] { cursor: pointer }
+#projects article img { transition-property: scale, box-shadow }
+#projects article > div:first-child { height: 2px }
+#experience .group > div { background: var(--surface-1) }
+#experience .group > div > div:nth-child(2) { flex-wrap: wrap }
+#experience .group ul { margin-top: 18px }
+#experience .group li + li { margin-top: 10px }
+#experience h2 span { height: 2px }
+#experience .absolute > .bg-lime-500 { box-shadow: 0 0 15px var(--accent-glow) }
+#projects article ul[aria-label="Key features"] { margin: 15px 0 20px; row-gap: 10px }
+#projects article [aria-label="Tech stack"] { margin-bottom: 24px }
+#projects article .btn-primary, #projects article .btn-secondary { padding: 12px 17px; font-size: 14px; border-radius: 10px }
+#projects article .btn-primary, #Contact .btn-primary { background: var(--orange); color: #190e04 }
+#Contact > div:nth-child(2) { height: auto; padding-block: 20px; flex-direction: column }
+#Contact > div:nth-child(2) > div:last-child { position: relative; display: flex; justify-content: center; gap: 20px; padding-top: 38px }
+#Contact > div:nth-child(2) > div:last-child > svg { display: none }
+#Contact > div:nth-child(2) > div:last-child > a { position: relative; inset: auto !important; width: 48px !important; height: 48px !important }
+#Contact > div:nth-child(2) > div:last-child img { height: 26px; width: 26px }
+#Contact > div:first-child { margin-bottom: 25px }
+#Contact { min-height: auto; padding-bottom: 20px }
+footer ul { padding-block: 24px }
+@media (max-width: 1100px) {
+  :root { --page: 91% }
+  .utilities { gap: 10px }
+  .site-header nav { gap: 14px }
+  .site-header nav a { font-size: 12px }
+}
+@media (max-width: 960px) {
+  .header-inner { height: 66px }
+  .utilities .menu-trigger { display: grid }
+  .site-header nav { display: none }
+  .site-header nav.is-open {
+    display: grid; position: absolute; top: 100%; left: 0; width: 100%; overflow: auto;
+    max-height: calc(100svh - 66px); background: var(--surface-1); padding: 18px 6% 26px;
+    gap: 4px; box-shadow: 0 24px 28px #0002;
+  }
+  .site-header nav a { font-size: 18px; padding: 10px 0 }
+  .site-header nav a::after { bottom: 0 }
+}
+@media (max-width: 767px) {
+  #experience .absolute.left-1\/2 { display: none }
+  #experience .space-y-24 > div + div { margin-top: 22px }
+  #experience .text-center, #services .mb-20, #projects .mb-16, #skills .mb-16 { margin-bottom: 26px }
+  main > :is(#services,#skills,#Contact,#experience,#projects,#about) { padding-top: 54px; padding-bottom: 54px }
+  #projects article .btn-primary, #projects article .btn-secondary { padding: 10px 12px; font-size: 12px }
+  #projects article .p-7 { padding: 21px }
+  #projects article img { margin-top: 15px }
+  #about .grid { gap: 0 }
+  #about .grid .glass-card { margin-bottom: 20px }
+  footer button[aria-label="Scroll to top"] { padding: 10px }
+  footer .fixed { bottom: 16px; left: 16px }
+}
+@media (max-width: 540px) {
+  .utilities .group { display: none }
+  .site-header:has(.is-open) .utilities .group { display: flex; position: absolute; top: 90px; right: 6% }
+}
+/* Independent transforms keep the existing entrance and hover effects intact. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main h2, #about .grid .glass-card, #services .grid > div, #experience .group > div,
+    #skills .grid > div, #Contact .glass-card, #projects article img {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    main h2 { animation-name: uncover }
+    #projects article img { animation-name: showcase; animation-range: entry 0% exit 100% }
+    #skills .grid > div { animation-name: assemble }
+
+  }
+}
+@keyframes rise { from { rotate: x 12deg; translate: 0 42px; scale: .94 } }
+@keyframes uncover { from { clip-path: inset(0 0 92%); translate: 0 14px } to { clip-path: inset(-10% 0 -10%) } }
+@keyframes showcase {
+  0% { transform: perspective(1100px) translateY(10%) rotateY(-15deg) rotateX(8deg) scale(.85) }
+  42%, 58% { transform: perspective(1100px) }
+  100% { transform: perspective(1100px) translateY(-8%) rotateY(12deg) scale(.9) }
+}
+@keyframes assemble { from { transform: perspective(800px) rotateX(45deg) rotateZ(-25deg) scale(.7) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}
