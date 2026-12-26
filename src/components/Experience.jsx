@@ -1,4 +1,4 @@
-import React from 'react';
+import useSectionMotion from './useSectionMotion';
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 
@@ -28,10 +28,11 @@ const experienceData = [
 ];
 
 const Experience = () => {
+  const section = useSectionMotion();
   const [theme] = useTheme();
 
   return (
-    <section id="experience" className='py-20 px-6 md:px-12 lg:px-24 transition-colors duration-300 overflow-hidden'>
+    <section ref={section} id="experience" className='py-20 px-6 md:px-12 lg:px-24 transition-colors duration-300 overflow-hidden'>
       <div className='max-w-6xl mx-auto'>
         {/* Section Title */}
         <motion.div
@@ -50,52 +51,27 @@ const Experience = () => {
           </p>
         </motion.div>
 
-        {/* Timeline Graph Container */}
-        <div className='relative'>
-          {/* Central Animated Path */}
-          <div className='absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gray-200 dark:bg-zinc-800'>
-            <motion.div
-              initial={{ height: 0 }}
-              whileInView={{ height: '100%' }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-              viewport={{ once: true }}
-              className='w-full bg-lime-500 shadow-[0_0_15px_rgba(163,230,53,0.8)]'
-            />
-          </div>
-
+        <div className="career-track" data-depth>
+          <div className="career-rail" aria-hidden="true" />
           {/* Experience Items */}
           <div className='space-y-24'>
             {experienceData.map((exp, index) => {
               const isEven = index % 2 === 0;
               return (
-                <div key={index} className={`relative flex items-center justify-between w-full ${isEven ? 'flex-row-reverse' : 'flex-row'}`}>
+                <div key={index} data-depth className={`career-stage relative flex items-center justify-between w-full ${isEven ? 'flex-row-reverse' : 'flex-row'}`}>
 
                   {/* Empty space for balance */}
                   <div className='hidden md:block w-5/12'></div>
 
-                  {/* Center Node */}
-                  <div className='absolute left-1/2 transform -translate-x-1/2 z-20'>
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      whileInView={{ scale: 1 }}
-                      transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.2 }}
-                      viewport={{ once: true }}
-                      className={`w-6 h-6 rounded-full border-4 shadow-xl transition-all duration-300 ${
-                        theme === 'dark'
-                        ? 'bg-zinc-900 border-lime-400 shadow-lime-400/20'
-                        : 'bg-white border-lime-600 shadow-lime-600/20'
-                      }`}
-                    />
+                  <div className="milestone" aria-hidden="true">
+                    <div className="milestone-cube">
+                      {['front', 'back', 'left', 'right', 'top', 'bottom'].map(face => (
+                        <i key={face} className={face} />
+                      ))}
+                    </div>
                   </div>
 
-                  {/* Content Card */}
-                  <motion.div
-                    initial={{ opacity: 0, x: isEven ? 50 : -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.1 }}
-                    viewport={{ once: true }}
-                    className='w-full md:w-5/12 group'
-                  >
+                  <div className="career-card w-full md:w-5/12 group">
                     <div id={theme} className={`p-6 rounded-2xl shadow-lg transition-all duration-300 border-2 group-hover:shadow-2xl ${
                       theme === 'dark'
                       ? 'bg-zinc-900 border-zinc-800 hover:border-lime-500/50 text-white'
@@ -129,7 +105,7 @@ const Experience = () => {
                         ))}
                       </ul>
                     </div>
-                  </motion.div>
+                  </div>
 
                 </div>
               );

@@ -1,8 +1,7 @@
 // Portfolio component — Professional project showcase
-import React, { useState, useMemo } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { useTheme } from '../context/ThemeContext';
+import { useState, useMemo } from 'react';
+import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import useSectionMotion from './useSectionMotion';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 // Import images
 import virtual from '../img/e-2.png';
@@ -17,8 +16,8 @@ const TiltCard = ({ children, className, disabled = false }) => {
   const mouseX = useSpring(x, { stiffness: 150, damping: 20 });
   const mouseY = useSpring(y, { stiffness: 150, damping: 20 });
 
-  const rotateX = useTransform(mouseY, [-0.5, 0.5], [8, -8]);
-  const rotateY = useTransform(mouseX, [-0.5, 0.5], [-8, 8]);
+  const rotateX = useTransform(mouseY, [-0.5, 0.5], [4, -4]);
+  const rotateY = useTransform(mouseX, [-0.5, 0.5], [-4, 4]);
 
   if (disabled) {
     return <div className={className}>{children}</div>;
@@ -40,11 +39,9 @@ const TiltCard = ({ children, className, disabled = false }) => {
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className={`relative transition-transform duration-200 ${className}`}
+      className={`relative ${className}`}
     >
-      <div style={{ transform: 'translateZ(30px)' }} className="h-full">
-        {children}
-      </div>
+      {children}
     </motion.div>
   );
 };
@@ -74,9 +71,10 @@ const statusColor = {
 };
 
 const Portfolio = () => {
-  const [theme] = useTheme();
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 });
   const [activeCategory, setActiveCategory] = useState('All');
+
+  const ref = useSectionMotion(activeCategory);
+  const reduced = useReducedMotion();
 
   const projects = [
     {
@@ -164,10 +162,7 @@ const Portfolio = () => {
   }, [activeCategory, projects]);
 
   // Prefer non-tilt on touch / reduced motion
-  const tiltDisabled =
-    typeof window !== 'undefined' &&
-    (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      window.matchMedia('(pointer: coarse)').matches);
+  const tiltDisabled = reduced || window.matchMedia('(pointer: coarse)').matches;
 
   return (
     <div
@@ -262,14 +257,11 @@ const Portfolio = () => {
           {filtered.map((project, index) => {
             const isEven = index % 2 === 0;
             return (
-              <TiltCard key={project.title} className="perspective-1000" disabled={tiltDisabled}>
-                <motion.article
+              <div key={project.title} data-depth className="project-stage">
+                <TiltCard className="project-tilt" disabled={tiltDisabled}>
+                <article
                   id={`project-${index}`}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-80px' }}
-                  transition={{ duration: 0.6 }}
-                  className="group relative rounded-3xl glass-card shadow-2xl overflow-hidden transition-all duration-500"
+                  className="group relative glass-card overflow-hidden"
                   style={{ borderColor: 'var(--border-default)' }}
                 >
                   {/* Top accent bar */}
@@ -281,38 +273,29 @@ const Portfolio = () => {
                   <div className="flex flex-col lg:flex-row h-full">
                     {/* IMAGE SECTION */}
                     <div
-                      className={`lg:w-3/5 relative overflow-hidden p-5 sm:p-8 lg:p-10 flex items-center justify-center ${
+                      className={`project-media lg:w-3/5 relative overflow-hidden p-5 sm:p-8 lg:p-10 flex items-center justify-center ${
                         !isEven ? 'lg:order-last' : ''
                       }`}
                       style={{ background: 'var(--overlay-light)' }}
                     >
-                      {/* Browser chrome */}
-                      <div
-                        className="absolute top-4 left-4 right-4 flex items-center gap-1.5 z-20"
-                        aria-hidden="true"
-                      >
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#ef4444' }} />
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#f59e0b' }} />
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#22c55e' }} />
-                      </div>
-
                       {/* Decorative dot grid */}
                       <div
                         className="absolute inset-0 opacity-[0.06] [background-image:radial-gradient(circle_at_1px_1px,var(--text-primary)_1px,transparent_0)] [background-size:20px_20px]"
                         aria-hidden="true"
                       />
 
-                      <motion.img
-                        src={project.img}
-                        alt={`${project.title} screenshot`}
-                        loading="lazy"
-                        decoding="async"
-                        className="relative w-full h-auto rounded-xl transform transition-all duration-700 ease-out lg:group-hover:scale-[1.02]"
-                        style={{
-                          boxShadow: 'var(--shadow-lg)',
-                          border: '1px solid var(--border-default)',
-                        }}
-                      />
+                      <div className="project-window">
+                        <div className="window-bar" aria-hidden="true">
+                          <i /><i /><i />
+                        </div>
+                        <img
+                          src={project.img}
+                          alt={`${project.title} screenshot`}
+                          loading="lazy"
+                          decoding="async"
+                          className="block w-full h-auto"
+                        />
+                      </div>
                     </div>
 
                     {/* INFO SECTION */}
@@ -420,8 +403,9 @@ const Portfolio = () => {
                       </div>
                     </div>
                   </div>
-                </motion.article>
-              </TiltCard>
+                </article>
+                </TiltCard>
+              </div>
             );
           })}
 
