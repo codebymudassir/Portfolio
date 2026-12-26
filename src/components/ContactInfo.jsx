@@ -1,8 +1,10 @@
+import useSectionMotion from './useSectionMotion'
 import { FaPhone, FaWhatsapp } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
 import { useTheme } from '../context/ThemeContext';
 
 const ContactInfo = () => {
+  const section = useSectionMotion();
   const [theme] = useTheme();
 
   const contactData = [
@@ -33,11 +35,12 @@ const ContactInfo = () => {
   ];
 
   return (
-    <div id={theme} className="w-full max-w-6xl mx-auto px-4 py-10">
+    <div ref={section} id={theme} className="contact-links w-full max-w-6xl mx-auto px-4 py-10">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {contactData.map((item) => (
           <a
             key={item.id}
+            data-reveal={(item.id - 1) * 0.06}
             href={item.link}
             target={item.title === 'WhatsApp' ? '_blank' : '_self'}
             rel="noreferrer"

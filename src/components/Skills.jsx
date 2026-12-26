@@ -1,3 +1,4 @@
+import useSectionMotion from './useSectionMotion'
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -77,7 +78,7 @@ const SkillCluster = ({ category, theme, hoveredSkill, setHoveredSkill }) => {
   const center = 50; // Center of the container
 
   return (
-    <div className="relative w-full max-w-[320px] aspect-square mx-auto">
+    <div data-reveal className="skill-wheel relative w-full max-w-[320px] aspect-square mx-auto">
       {/* Rotating orbit layer — holds the SVG lines + icons and spins as one circle */}
       <div className="absolute inset-0 group/orbit animate-orbit hover:[animation-play-state:paused]">
       {/* SVG Connections Layer */}
@@ -161,7 +162,7 @@ const SkillCluster = ({ category, theme, hoveredSkill, setHoveredSkill }) => {
               transition={{
                 scale: { type: 'spring', stiffness: 260, damping: 20, delay: i * 0.1 },
                 y: {
-                  duration: 3 + Math.random() * 2,
+                  duration: 3 + i * 0.3,
                   repeat: Infinity,
                   ease: 'easeInOut',
                 },
@@ -215,12 +216,13 @@ const SkillCluster = ({ category, theme, hoveredSkill, setHoveredSkill }) => {
 };
 
 const Skills = () => {
+  const section = useSectionMotion();
   const [theme] = useTheme();
   const [hoveredSkill, setHoveredSkill] = useState(null);
 
   return (
     <section
-      id="skills"
+      id="skills" ref={section}
       className="py-20 relative overflow-hidden min-h-screen flex flex-col justify-center"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
@@ -231,7 +233,7 @@ const Skills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="mb-16 md:mb-24"
+          data-reveal className="mb-16 md:mb-24"
         >
           <div className="flex flex-col items-center justify-center text-center">
             <h2 id={theme} className="text-4xl md:text-5xl lg:text-6xl font-bold"

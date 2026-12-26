@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import useSectionMotion from './useSectionMotion'
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import axios from 'axios';
@@ -19,25 +20,15 @@ const socialLinks = [
 ];
 
 function Contact() {
+  const section = useSectionMotion();
   const [theme] = useTheme();
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
-  const [windowSize, setWindowSize] = useState({
-    width: typeof window !== 'undefined' ? window.innerWidth : 1200,
-    height: typeof window !== 'undefined' ? window.innerHeight : 800
-  });
-
   const accentStyle = {
     borderGradient: 'linear-gradient(90deg, var(--accent-primary), var(--accent-secondary))',
     bgGradient: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
   };
-
-  useEffect(() => {
-    const handleResize = () => setWindowSize({ width: window.innerWidth, height: window.innerHeight });
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -73,33 +64,34 @@ function Contact() {
     }
   };
 
-  const isMobile = windowSize.width < 768;
   const isDark = theme === 'dark';
 
   return (
-    <section id="Contact" className={`w-full py-20 px-4 relative overflow-hidden min-h-screen flex flex-col items-center justify-center`} style={{ backgroundColor: 'transparent' }}>
+    <section id="Contact" ref={section} className={`w-full py-20 px-4 relative overflow-hidden min-h-screen flex flex-col items-center justify-center`} style={{ backgroundColor: 'transparent' }}>
 
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         viewport={{ once: true }}
-        className="text-center mb-16 z-10"
+        data-reveal className="text-center mb-16 z-10"
       >
         <h2 id={theme} className="text-3xl md:text-4xl font-bold mb-4"
             style={{ color: 'var(--text-primary)' }}>Get In Touch</h2>
         <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>Have a question or want to work together?</p>
       </motion.div>
 
-      <div className="relative w-full max-w-6xl h-[800px] flex items-center justify-center">
+      <div data-reveal className="contact-stage relative w-full max-w-6xl flex flex-col items-center">
+        <svg className="signal" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+          {Array.from({ length: 15 }, (_, i) => (
+            <path key={i} pathLength="1" style={{ '--strand': i }}
+              d={`M0 ${180 + i * 18} C220 ${540 - i * 25} 280 ${40 + i * 12} 600 300 S970 ${570 - i * 20} 1200 ${150 + i * 20}`} />
+          ))}
+        </svg>
 
         {/* Central Form Hub */}
-        <motion.div
-          initial={{ scale: 0, opacity: 0 }}
-          whileInView={{ scale: 1, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-          viewport={{ once: true }}
-          className="relative z-20 w-full max-w-[500px] rounded-2xl shadow-2xl"
+        <div
+          className="contact-panel relative z-20 w-full max-w-[500px] rounded-2xl shadow-2xl"
           style={{
             padding: '1.5px',
             background: accentStyle.borderGradient
@@ -181,61 +173,17 @@ function Contact() {
               </button>
             </form>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Social Network Graph */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none">
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ overflow: 'visible' }}>
-            {socialLinks.map((social, i) => {
-              const angle = (i / socialLinks.length) * 2 * Math.PI - Math.PI / 2;
-              const radius = isMobile ? 280 : 400;
-              const x2 = Math.cos(angle) * radius;
-              const y2 = Math.sin(angle) * radius;
-
-              return (
-                <motion.line
-                  key={social.name}
-                  x1="50%" y1="50%"
-                  x2={`calc(50% + ${x2}px)`} y2={`calc(50% + ${y2}px)`}
-                  stroke={isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)'}
-                  strokeWidth="1.5"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  whileInView={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 1, delay: 0.2 + i * 0.1 }}
-                  viewport={{ once: true }}
-                />
-              );
-            })}
-          </svg>
-
-          {socialLinks.map((social, i) => {
-            const angle = (i / socialLinks.length) * 2 * Math.PI - Math.PI / 2;
-            const radius = isMobile ? 280 : 400;
-            const x = Math.cos(angle) * radius;
-            const y = Math.sin(angle) * radius;
-
-            return (
-              <motion.a
+        <div className="social-row flex justify-center gap-5 pt-10">
+          {socialLinks.map((social, i) => (
+              <a
                 key={social.name}
+                data-reveal={i * 0.045}
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute pointer-events-auto"
-                style={{
-                  left: '50%',
-                  top: '50%',
-                  transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
-                  width: '60px',
-                  height: '60px'
-                }}
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                animate={{ y: [0, -10, 0] }}
-                transition={{
-                  scale: { type: 'spring', stiffness: 260, damping: 20, delay: 0.3 + i * 0.1 },
-                  y: { duration: 3 + Math.random() * 2, repeat: Infinity, ease: 'easeInOut' }
-                }}
-                viewport={{ once: true }}
+                className="relative group w-12 h-12"
               >
                 <div
                   className={`w-full h-full rounded-full flex items-center justify-center border-2 transition-all duration-300 hover:scale-110 shadow-lg backdrop-blur-md ${
@@ -252,9 +200,8 @@ function Contact() {
                 >
                   {social.name}
                 </div>
-              </motion.a>
-            );
-          })}
+              </a>
+          ))}
         </div>
 
       </div>

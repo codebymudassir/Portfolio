@@ -1,5 +1,4 @@
-import React from 'react';
-import { useTheme } from '../context/ThemeContext';
+import useSectionMotion from './useSectionMotion'
 import { motion } from 'framer-motion';
 
 const fadeUp = {
@@ -12,7 +11,7 @@ const fadeUp = {
 };
 
 const About = () => {
-    const [theme] = useTheme();
+    const section = useSectionMotion();
 
     const skills = [
         'MongoDB', 'Express.js', 'React', 'Node.js',
@@ -31,7 +30,7 @@ const About = () => {
 
     return (
         <div
-            id="about"
+            id="about" ref={section}
             name='About'
             className='w-full py-20'
             style={{ backgroundColor: 'transparent' }}
@@ -44,7 +43,7 @@ const About = () => {
                     whileInView='visible'
                     viewport={{ once: true, amount: 0.2 }}
                     variants={fadeUp}
-                    className='pb-8'
+                    className='pb-8 about-intro' data-reveal
                 >
                     <p className='text-sm font-semibold tracking-[0.2em] uppercase'
                        style={{ color: 'var(--text-muted)' }}>
@@ -83,18 +82,13 @@ const About = () => {
                 </motion.div>
 
                 {/* --- Main Grid --- */}
-                <div className='grid md:grid-cols-2 gap-8 mt-6'>
+                <div className='about-panels grid md:grid-cols-2 gap-8 mt-6' data-reveal>
 
                     {/* Left Column */}
                     <div className='space-y-8'>
 
                         {/* Education card */}
-                        <motion.div
-                            initial='hidden'
-                            whileInView='visible'
-                            viewport={{ once: true, amount: 0.2 }}
-                            variants={fadeUp}
-                            custom={1}
+                        <motion.div data-reveal="0"
                             className='group relative rounded-2xl p-6 glass-card shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl'
                             style={{
                                 borderColor: 'var(--border-default)',
@@ -136,12 +130,7 @@ const About = () => {
                         </motion.div>
 
                         {/* Professional Summary card */}
-                        <motion.div
-                            initial='hidden'
-                            whileInView='visible'
-                            viewport={{ once: true, amount: 0.2 }}
-                            variants={fadeUp}
-                            custom={2}
+                        <motion.div data-reveal="0.035"
                             className='relative rounded-2xl p-6 glass-card shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl'
                             style={{ borderColor: 'var(--border-default)' }}
                             onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--accent-secondary)'}
@@ -166,12 +155,7 @@ const About = () => {
                     <div className='space-y-8'>
 
                         {/* Skills card */}
-                        <motion.div
-                            initial='hidden'
-                            whileInView='visible'
-                            viewport={{ once: true, amount: 0.2 }}
-                            variants={fadeUp}
-                            custom={3}
+                        <motion.div data-reveal="0.075"
                             className='relative rounded-2xl p-6 glass-card shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl'
                             style={{ borderColor: 'var(--border-default)' }}
                             onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--accent-primary)'}
@@ -215,12 +199,7 @@ const About = () => {
                         </motion.div>
 
                         {/* Capabilities card */}
-                        <motion.div
-                            initial='hidden'
-                            whileInView='visible'
-                            viewport={{ once: true, amount: 0.2 }}
-                            variants={fadeUp}
-                            custom={4}
+                        <motion.div data-reveal="0.1"
                             className='relative rounded-2xl p-6 glass-card shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl'
                             style={{ borderColor: 'var(--border-default)' }}
                             onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--accent-primary)'}
