@@ -100,27 +100,21 @@ main h2 ~ p { margin-top: 22px; color: var(--text-secondary) }
 main h3 { letter-spacing: -.025em }
 main h3 + p { margin-top: 12px }
 main > :is(#services,#skills,#Contact,#experience,#projects) { border-top: 1px solid var(--divider) }
-#about > div, #services > div, #projects > .relative, #experience > div { max-width: 1180px }
-#about .grid .glass-card, #services .grid > div, #projects article, #experience .group > div {
+#about > div, #services > div, #experience > div { max-width: 1180px }
+#about .grid .glass-card, #services .grid > div, #experience .group > div {
   background: var(--surface-1);
   box-shadow: 0 12px 40px #00000010;
   border-width: 1px;
   border-radius: 20px;
 }
-#services h3, #projects h3 { margin-bottom: 14px }
+#services h3 { margin-bottom: 14px }
 #services .grid p { margin-bottom: 20px }
-#projects [role="tablist"] { margin-bottom: 38px }
-#projects [role="tab"] { cursor: pointer }
-#projects article > div:first-child { height: 2px }
 #experience .group > div { background: var(--surface-1) }
 #experience .group > div > div:nth-child(2) { flex-wrap: wrap }
 #experience .group ul { margin-top: 18px }
 #experience .group li + li { margin-top: 10px }
 #experience h2 span { height: 2px }
-#projects article ul[aria-label="Key features"] { margin: 15px 0 20px; row-gap: 10px }
-#projects article [aria-label="Tech stack"] { margin-bottom: 24px }
-#projects article .btn-primary, #projects article .btn-secondary { padding: 12px 17px; font-size: 14px; border-radius: 10px }
-#projects article .btn-primary, #Contact .btn-primary { background: var(--orange); color: #190e04 }
+#Contact .btn-primary { background: var(--orange); color: #190e04 }
 #Contact > div:first-child { margin-bottom: 25px }
 #Contact { min-height: auto; padding-bottom: 20px }
 footer ul { padding-block: 24px }
@@ -144,10 +138,8 @@ footer ul { padding-block: 24px }
 }
 @media (max-width: 767px) {
   #experience .space-y-24 > div + div { margin-top: 22px }
-  #experience .text-center, #services .mb-20, #projects .mb-16, #skills .mb-16 { margin-bottom: 26px }
-  main > :is(#services,#skills,#Contact,#experience,#projects,#about) { padding-top: 54px; padding-bottom: 54px }
-  #projects article .btn-primary, #projects article .btn-secondary { padding: 10px 12px; font-size: 12px }
-  #projects article .p-7 { padding: 21px }
+  #experience .text-center, #services .mb-20, #skills .mb-16 { margin-bottom: 26px }
+  main > :is(#services,#skills,#Contact,#experience,#about) { padding-top: 54px; padding-bottom: 54px }
   #about .grid { gap: 0 }
   #about .grid .glass-card { margin-bottom: 20px }
   footer button[aria-label="Scroll to top"] { padding: 10px }
@@ -283,38 +275,13 @@ footer ul { padding-block: 24px }
   scale: calc(1 - var(--enter, 0)) 1;
 }
 
-/* Project windows move independently of the outer card and pointer tilt. */
-.project-stage, .career-stage {
+.career-stage {
   --side: 1;
   --turn: calc(var(--depth, 0) * var(--side));
   perspective: 1500px;
 }
-.project-stage:nth-child(even), .career-stage:nth-child(even) { --side: -1 }
-.project-stage:focus-within { --depth: 0 !important }
-.project-tilt {
-  transform-style: preserve-3d;
-  rotate: x calc(22deg * var(--depth, 0));
-}
-.project-stage article {
-  transform: translateZ(calc(-130px * abs(var(--depth, 0)))) rotateY(calc(14deg * var(--turn)));
-}
-.project-media { perspective: 950px }
-.project-window {
-  position: relative;
-  width: 100%;
-  border: 1px solid var(--border-hover);
-  border-radius: 13px;
-  padding: 0 5px 5px;
-  background: var(--surface-2);
-  box-shadow: 0 5px 0 var(--surface-3), 0 24px 38px -15px #0009;
-  transform: rotateY(calc(-29deg * var(--turn))) rotateX(calc(14deg * var(--depth, 0))) translateZ(12px);
-}
-.project-window img { border-radius: 0 0 8px 8px }
-.window-bar { display: flex; gap: 6px; padding: 10px 7px }
-.window-bar i { width: 8px; height: 8px; border-radius: 50%; background: #fa685d }
-.window-bar i:nth-child(2) { background: #f8bd4d }
-.window-bar i:last-child { background: #46c47a }
-.project-window::after, .career-card::after {
+.career-stage:nth-child(even) { --side: -1 }
+.career-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -387,7 +354,6 @@ footer ul { padding-block: 24px }
 .milestone-cube .top { transform: rotateX(90deg) translateZ(10px); background: #ffb365 }
 .milestone-cube .bottom { transform: rotateX(-90deg) translateZ(10px); background: #ffb365 }
 @media (max-width: 767px) {
-  .project-tilt { rotate: x calc(14deg * var(--depth, 0)) }
   .career-stage { padding-left: 38px }
   .career-rail, .milestone { left: 9px }
   .milestone { scale: .68 }
